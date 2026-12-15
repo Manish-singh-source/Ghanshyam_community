@@ -7,7 +7,6 @@ $items = [
   ['admin', 'dashboard', 'home', 'Dashboard'],
   ['admin/listings', 'listings:', 'store', 'All listings', $pendingCount],
   ['admin/cards', 'cards', 'card', 'Digital cards'],
-  ['admin/searches', 'searches', 'search', 'Search activity'],
 ];
 $current = $nav === 'listings' ? 'listings:' : $nav; // every status tab highlights All listings
 ?>

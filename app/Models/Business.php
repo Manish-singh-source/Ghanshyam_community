@@ -11,7 +11,7 @@ class Business
     public const GALLERY_MAX = 6;
 
     private const FIELDS = [
-        'business_name', 'owner_name', 'category_id', 'subcategory_id', 'year_started', 'about', 'services',
+        'business_name', 'owner_name', 'category_id', 'subcategory_id', 'about', 'services',
         'mobile', 'whatsapp', 'email', 'website', 'address', 'city', 'state', 'pincode', 'maps_link', 'hours', 'gst_number',
     ];
 
@@ -84,13 +84,6 @@ class Business
         $d['subcategory_id'] = (int)$s('subcategory_id') ?: null;
         if ($d['subcategory_id'] && (!$d['category_id'] || !Category::isActiveChildOf($d['subcategory_id'], $d['category_id']))) {
             $err['subcategory_id'] = 'Select a sub-category from the chosen category';
-        }
-
-        // Year started, Map pin and hours are not on the public form: when not sent, keep the saved value
-        $year = array_key_exists('year_started', $in) ? $s('year_started') : (string)($existing['year_started'] ?? '');
-        $d['year_started'] = $year === '' ? null : (int)$year;
-        if ($year !== '' && (!ctype_digit($year) || $d['year_started'] < 1900 || $d['year_started'] > (int)date('Y'))) {
-            $err['year_started'] = 'Enter a year between 1900 and ' . date('Y');
         }
 
         $d['about'] = $s('about');
@@ -288,7 +281,6 @@ class Business
             'owner_name'    => $c['full_name'],
             'category_id'   => $c['category_id'] ?: null,
             'subcategory_id' => null,
-            'year_started'  => null,
             'about'         => (string)($c['about'] ?? ''),
             'services'      => $c['services'] ?: '[]',
             'mobile'        => $c['mobile'],
@@ -344,7 +336,7 @@ class Business
         $total = (int)q("SELECT COUNT(*) {$from}", $params)->fetchColumn();
         $pager = paginate($total, $perPage, $page);
         $rows = q(
-            "SELECT b.id, b.slug, b.business_name, b.city, b.mobile, c.name AS category_name, sc.name AS subcategory_name {$from}
+            "SELECT b.id, b.slug, b.business_name, b.city, b.mobile, b.whatsapp, b.about, b.services, b.category_id, c.name AS category_name, sc.name AS subcategory_name {$from}
              ORDER BY b.business_name LIMIT {$pager['per']} OFFSET {$pager['offset']}",
             $params
         )->fetchAll();

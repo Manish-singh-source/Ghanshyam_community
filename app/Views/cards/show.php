@@ -6,17 +6,17 @@ $address = $card['address'] . ', ' . $card['city'] . ', ' . $card['state'] . ' �
 $wa = $card['whatsapp'] ?: $card['mobile'];
 $socials = array_filter(social_fields(), fn($k) => !empty($card[$k]), ARRAY_FILTER_USE_KEY);
 
-// Quick actions under the name
+// Quick actions under the contact rows: four outlined boxes
 ob_start(); ?>
 <div class="dcard-actions">
   <a class="dcard-act" href="tel:+91<?= e($card['mobile']) ?>"><?= icon('phone') ?><span>Call</span></a>
-  <a class="dcard-act" href="https://wa.me/91<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?><span>WhatsApp</span></a>
-  <a class="dcard-act" href="mailto:<?= e($card['email']) ?>"><?= icon('mail') ?><span>Email</span></a>
-  <a class="dcard-act" href="<?= e(maps_directions_url($card['maps_link'], $address)) ?>" target="_blank" rel="noopener"><?= icon('pin') ?><span>Directions</span></a>
+  <a class="dcard-act" href="<?= e(url('card/' . $card['slug'] . '/vcard')) ?>"><?= icon('user-plus') ?><span>Save Contact</span></a>
+  <button class="dcard-act" type="button" data-share="<?= e($link) ?>" data-share-title="<?= e($card['full_name'] . ' — ' . $card['business_name']) ?>"><?= icon('share') ?><span>Share</span></button>
+  <a class="dcard-act" href="<?= e(maps_directions_url($card['maps_link'], $address)) ?>" target="_blank" rel="noopener"><?= icon('send') ?><span>Directions</span></a>
 </div>
 <?php $actions = ob_get_clean();
 
-// About, services, socials and the main buttons at the bottom of the card
+// About, services, socials and the QR button at the bottom of the card
 ob_start(); ?>
 <?php if ($card['about']): ?>
   <section class="dcard-sec">
@@ -30,17 +30,16 @@ ob_start(); ?>
     <ul class="dcard-tags"><?php foreach ($services as $s): ?><li><?= e($s) ?></li><?php endforeach; ?></ul>
   </section>
 <?php endif; ?>
-<?php if ($socials): ?>
-  <div class="socials" aria-label="Social links">
+<section class="dcard-connect">
+  <h2>Connect with me</h2>
+  <div class="dcard-socials" aria-label="Social links">
+    <a href="https://wa.me/91<?= e($wa) ?>" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><?= icon('whatsapp') ?></a>
     <?php foreach ($socials as $k => [$label, $ic]): ?>
       <a href="<?= e($card[$k]) ?>" target="_blank" rel="noopener nofollow" aria-label="<?= e($label) ?>" title="<?= e($label) ?>"><?= icon($ic) ?></a>
     <?php endforeach; ?>
   </div>
-<?php endif; ?>
-<div class="dcard-cta">
-  <a class="btn btn-primary" href="<?= e(url('card/' . $card['slug'] . '/vcard')) ?>"><?= icon('user-plus') ?> Save Contact</a>
-  <button class="btn btn-outline" type="button" data-share="<?= e($link) ?>" data-share-title="<?= e($card['full_name'] . ' — ' . $card['business_name']) ?>"><?= icon('share') ?> Share</button>
-</div>
+</section>
+<a class="dcard-qr" href="<?= e(url('card/' . $card['slug'] . '/qr')) ?>" target="_blank" rel="noopener" aria-label="Show QR code" title="QR code"><?= icon('qr') ?></a>
 <?php $slot = ob_get_clean(); ?>
 
 <section class="page-head container">

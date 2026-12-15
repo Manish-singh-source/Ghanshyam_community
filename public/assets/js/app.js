@@ -68,11 +68,23 @@
   }
 
   /* ---------- image upload previews ---------- */
+  // Shows the problem next to the field too: the toast is hidden behind an open <dialog> (home page popup).
+  function fileError(input, msg) {
+    var box = input.closest('[data-upload], .field');
+    if (!box) return;
+    var p = box.querySelector('.field-error[data-js]');
+    box.classList.toggle('is-invalid', !!msg);
+    if (!msg) { if (p) p.remove(); return; }
+    if (!p) { p = document.createElement('p'); p.className = 'field-error'; p.setAttribute('data-js', ''); box.appendChild(p); }
+    p.textContent = msg;
+  }
   function fileOk(input, file, types) {
-    var max = parseInt(input.getAttribute('data-max') || '0', 10);
-    if (types.indexOf(file.type) === -1) { toast('Please choose a ' + (types.length > 2 ? 'PDF, JPG or PNG' : 'JPG or PNG') + ' file'); return false; }
-    if (max && file.size > max) { toast('“' + file.name + '” is larger than ' + Math.round(max / 1048576) + ' MB'); return false; }
-    return true;
+    var max = parseInt(input.getAttribute('data-max') || '0', 10), msg = '';
+    if (types.indexOf(file.type) === -1) msg = 'Please choose a ' + (types.length > 2 ? 'PDF, JPG or PNG' : 'JPG or PNG') + ' file';
+    else if (max && file.size > max) msg = '“' + file.name + '” is larger than ' + Math.round(max / 1048576) + ' MB';
+    fileError(input, msg);
+    if (msg) toast(msg);
+    return !msg;
   }
   $$('[data-upload] input[type=file]').forEach(function (input) {
     input.addEventListener('change', function () {
@@ -194,7 +206,6 @@
     var bind = function (k) { return $('[data-bind="' + k + '"]', stepPrev); };
     var v = function (n) { var el = cardForm.elements[n]; return el ? el.value.trim() : ''; };
     var setText = function (k, t, fallback) { var el = bind(k); if (el) el.textContent = t || fallback || ''; };
-    var initials = function (n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join('') || '?'; };
     var images = {};
     $$('[data-upload] .upload-preview', cardForm).forEach(function (img) {
       var name = img.closest('[data-upload]').querySelector('input[type=file]').name;
@@ -213,7 +224,10 @@
       setText('designation', v('designation'), 'Designation');
       setText('business_name', biz, 'Business name');
       setText('brand', biz, 'Business name');
-      setText('initials', initials(name));
+      var cat = cardForm.elements.category_id;
+      setText('category', cat && cat.value ? cat.options[cat.selectedIndex].text : '');
+      // no photo: keep the placeholder empty so the card shows a person icon, not a letter
+      setText('initials', '');
       var m = v('mobile').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
       setText('mobile', m.length === 10 ? '+91 ' + m.slice(0, 5) + ' ' + m.slice(5) : m);
       setText('email', v('email'));
@@ -225,9 +239,7 @@
         var img = bind(k);
         if (images[k]) { img.src = images[k]; img.hidden = false; } else { img.hidden = true; }
       });
-      bind('initials').hidden = !!images.photo;
-      bind('brand').hidden = !!images.logo;
-    };
+      bind('initials').hidden = !!images.photo;    };
     $('[data-preview-open]', cardForm).addEventListener('click', function () {
       fill();
       stepEdit.hidden = true; stepPrev.hidden = false;
@@ -322,6 +334,41 @@
         t[0].value = mon[0].value; t[1].value = mon[1].value;
       });
       toast('Copied Monday’s hours');
+    });
+  });
+
+  /* ---------- home actions as tabs (phones; CSS shows the tab bar) ---------- */
+  $$('[data-home-tabs]').forEach(function (box) {
+    var tabs = $$('[role=tab]', box);
+    if (!tabs.length) return;
+    box.classList.add('has-tabs');
+    tabs.forEach(function (tab) {
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) panel.setAttribute('role', 'tabpanel');
+    });
+    // All tabs start closed. Tapping a tab opens its details (shown above the
+    // tab bar); tapping the open tab again closes them.
+    // tab = the tab to focus/keep in the Tab order; open = show its details.
+    function select(tab, open, focus) {
+      tabs.forEach(function (t) {
+        var on = open && t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = t === tab ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.classList.toggle('is-active', on);
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        select(tab, tab.getAttribute('aria-selected') !== 'true', false);
+      });
+      tab.addEventListener('keydown', function (e) {
+        var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault();
+        select(tabs[(n + tabs.length) % tabs.length], true, true);
+      });
     });
   });
 })();

@@ -5,7 +5,7 @@
  *
  * @var array  $c       card data (DB row or form input)
  * @var bool   $bind    add data-bind hooks for the live preview (no links)
- * @var string $actions optional HTML placed under the name (quick action buttons)
+ * @var string $actions optional HTML placed under the contact rows (quick action buttons)
  * @var string $slot    optional HTML placed at the bottom of the card (about, services, buttons)
  */
 $bind = $bind ?? false;
@@ -20,25 +20,30 @@ $mobileText = $mobile !== '' && ctype_digit($mobile) ? format_mobile($mobile) : 
 $website = (string)($c['website'] ?? '');
 
 // On a real card each contact line is a link; in the preview it is plain text.
+// [icon, label, value, link, opens in new tab, placeholder shown in the preview while empty]
 $links = !$bind;
 $rows = [
-    'mobile'  => ['phone', $mobileText, $links && $mobile !== '' ? 'tel:+91' . $mobile : null, false],
-    'email'   => ['mail', (string)($c['email'] ?? ''), $links && !empty($c['email']) ? 'mailto:' . $c['email'] : null, false],
-    'website' => ['globe', short_url($website), $links && $website !== '' ? $website : null, true],
-    'address' => ['pin', $addr, $links && $addr !== '' ? maps_directions_url($c['maps_link'] ?? '', $addr . (!empty($c['state']) ? ', ' . $c['state'] : '')) : null, true],
+    'mobile'  => ['phone', 'Mobile', $mobileText, $links && $mobile !== '' ? 'tel:+91' . $mobile : null, false, 'Your mobile number'],
+    'email'   => ['mail', 'Email', (string)($c['email'] ?? ''), $links && !empty($c['email']) ? 'mailto:' . $c['email'] : null, false, 'Your email address'],
+    'website' => ['globe', 'Website', short_url($website), $links && $website !== '' ? $website : null, true, 'Your website'],
+    'address' => ['pin', 'Address', $addr, $links && $addr !== '' ? maps_directions_url($c['maps_link'] ?? '', $addr . (!empty($c['state']) ? ', ' . $c['state'] : '')) : null, true, 'Your business address'],
 ];
+// No photo: leave the initials empty so CSS shows a generic person icon instead of a letter.
+$ini = '';
 ?>
 <div class="dcard">
+  <!-- Cover: building photo; logo, business name and category on the right -->
   <div class="dcard-cover">
     <div class="dcard-brand">
-      <img src="<?= e($logo) ?>" alt=""<?= $b('logo') ?> <?= $logo ? '' : 'hidden' ?>>
-      <span class="dcard-brand-name"<?= $b('brand') ?> <?= $logo ? 'hidden' : '' ?>><?= e($c['business_name'] ?? 'Business name') ?></span>
+      <img class="dcard-logo" src="<?= e($logo) ?>" alt=""<?= $b('logo') ?> <?= $logo ? '' : 'hidden' ?>>
+      <div class="dcard-brand-name"<?= $b('brand') ?>><?= e(($c['business_name'] ?? '') ?: 'Business name') ?></div>
+      <div class="dcard-tagline"<?= $b('category') ?>><?= e($c['category_name'] ?? '') ?></div>
     </div>
   </div>
 
   <div class="dcard-photo">
     <img src="<?= e($photo) ?>" alt=""<?= $b('photo') ?> <?= $photo ? '' : 'hidden' ?>>
-    <span class="dcard-initials"<?= $b('initials') ?> <?= $photo ? 'hidden' : '' ?>><?= e(initials($c['full_name'] ?? '?')) ?></span>
+    <span class="dcard-initials"<?= $b('initials') ?> <?= $photo ? 'hidden' : '' ?>><?= e($ini) ?></span>
   </div>
 
   <div class="dcard-id">
@@ -47,19 +52,19 @@ $rows = [
     <div class="dcard-biz"<?= $b('business_name') ?>><?= e($c['business_name'] ?? 'Business name') ?></div>
   </div>
 
-  <?= $actions ?>
-
   <ul class="dcard-lines">
-    <?php foreach ($rows as $k => [$ic, $text, $href, $external]):
+    <?php foreach ($rows as $k => [$ic, $label, $text, $href, $external, $ph]):
       $hide = $text === '' && ($k === 'website' || !$bind); ?>
       <li<?= $b('row-' . $k) ?> <?= $hide ? 'hidden' : '' ?>>
-        <?php if ($href): ?><a href="<?= e($href) ?>"<?= $external ? ' target="_blank" rel="noopener"' : '' ?>><?php else: ?><div><?php endif; ?>
-          <i><?= icon($ic) ?></i><span<?= $b($k) ?>><?= e($text) ?></span>
-          <?php if ($href): ?><?= icon('arrow-right', 'dcard-go') ?><?php endif; ?>
+        <?php if ($href): ?><a href="<?= e($href) ?>"<?= $external ? ' target="_blank" rel="noopener"' : '' ?> aria-label="<?= e($label . ': ' . $text) ?>"><?php else: ?><div><?php endif; ?>
+          <i><?= icon($ic) ?></i>
+          <span class="dcard-line-val"<?= $b($k) ?><?= $bind ? ' data-ph="' . e($ph) . '"' : '' ?>><?= e($text) ?></span>
         <?php if ($href): ?></a><?php else: ?></div><?php endif; ?>
       </li>
     <?php endforeach; ?>
   </ul>
+
+  <?= $actions ?>
 
   <?= $slot ?>
 </div>

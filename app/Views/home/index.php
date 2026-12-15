@@ -6,16 +6,22 @@
 </section>
 
 <section class="container home-actions-wrap" aria-label="What you can do">
-  <div class="glass home-actions">
-    <div class="home-action">
+  <div class="glass home-actions" data-home-tabs>
+    <!-- Tab bar: shown on phones only (see .home-tabs in app.css) -->
+    <div class="home-tabs" role="tablist" aria-label="What you can do">
+      <button type="button" class="home-tab" role="tab" id="home-tab-card" aria-controls="home-panel-card" aria-selected="false"><?= icon('user') ?>Card</button>
+      <button type="button" class="home-tab" role="tab" id="home-tab-biz" aria-controls="home-panel-biz" aria-selected="false" tabindex="-1"><?= icon('store') ?>List</button>
+      <button type="button" class="home-tab" role="tab" id="home-tab-search" aria-controls="home-panel-search" aria-selected="false" tabindex="-1"><?= icon('search') ?>Search</button>
+    </div>
+    <div class="home-action" id="home-panel-card" aria-labelledby="home-tab-card">
       <h2>Get Your First Business Digital Card</h2>
       <a class="btn btn-primary" href="<?= e(url('get-card')) ?>" data-modal-open="card-modal" aria-haspopup="dialog">Get Card <?= icon('arrow-right') ?></a>
     </div>
-    <div class="home-action">
+    <div class="home-action" id="home-panel-biz" aria-labelledby="home-tab-biz">
       <h2>List Your Business with World Class Business Community</h2>
       <a class="btn btn-primary" href="<?= e(url('list-business')) ?>" data-modal-open="biz-modal" aria-haspopup="dialog">List Business <?= icon('arrow-right') ?></a>
     </div>
-    <div class="home-action">
+    <div class="home-action" id="home-panel-search" aria-labelledby="home-tab-search">
       <h2>Search Business List</h2>
       <a class="btn btn-primary" href="<?= e(url('directory')) ?>">Search <?= icon('arrow-right') ?></a>
     </div>

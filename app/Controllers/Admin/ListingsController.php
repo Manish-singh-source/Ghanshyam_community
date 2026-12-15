@@ -195,7 +195,7 @@ class ListingsController extends BaseController
         $out = (function () use ($rows) {
             foreach ($rows as $b) {
                 yield [
-                    $b['id'], $b['business_name'], $b['owner_name'], $b['category_name'], $b['year_started'], format_mobile($b['mobile']),
+                    $b['id'], $b['business_name'], $b['owner_name'], $b['category_name'], format_mobile($b['mobile']),
                     format_mobile($b['whatsapp']), $b['email'], $b['website'], $b['address'], $b['city'], $b['state'], $b['pincode'],
                     implode(', ', list_json($b['services'])), $b['gst_number'], $b['status'], $b['rejection_reason'], $b['submitted_at'], $b['approved_at'],
                     $b['status'] === 'Live' ? abs_url('business/' . $b['slug']) : '',
@@ -203,7 +203,7 @@ class ListingsController extends BaseController
             }
         })();
         csv_download('business-listings-' . date('Y-m-d') . '.csv', [
-            'ID', 'Business', 'Owner', 'Category', 'Year started', 'Mobile', 'WhatsApp', 'Email', 'Website', 'Address', 'City', 'State', 'Pincode',
+            'ID', 'Business', 'Owner', 'Category', 'Mobile', 'WhatsApp', 'Email', 'Website', 'Address', 'City', 'State', 'Pincode',
             'Services', 'GST', 'Status', 'Rejection reason', 'Submitted', 'Approved', 'Public link',
         ], $out);
     }

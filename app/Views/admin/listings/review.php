@@ -33,7 +33,6 @@ $isPending = $biz && $biz['status'] === 'Pending';
       ['whatsapp', 'WhatsApp', $biz['whatsapp'] ? e(format_mobile($biz['whatsapp'])) : '—'],
       ['mail', 'Email', '<a href="mailto:' . e($biz['email']) . '">' . e($biz['email']) . '</a>'],
       ['globe', 'Website', $biz['website'] ? '<a href="' . e($biz['website']) . '" target="_blank" rel="noopener">' . e(short_url($biz['website'])) . '</a>' : '—'],
-      ['calendar', 'Year started', $biz['year_started'] ? (int)$biz['year_started'] : '—'],
       ['pin', 'Address', e($biz['address'] . ', ' . $biz['city'] . ', ' . $biz['state'] . ' – ' . $biz['pincode']) . ($biz['maps_link'] ? ' · <a href="' . e($biz['maps_link']) . '" target="_blank" rel="noopener">Map</a>' : '')],
       ['file', 'About', nl2br(e($biz['about']))],
       ['layers', 'Services', $services ? e(implode(', ', $services)) : '—'],

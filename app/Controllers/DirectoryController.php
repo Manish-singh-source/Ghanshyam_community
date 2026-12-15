@@ -26,6 +26,7 @@ class DirectoryController
         if ($searched && $page === 1) SearchLog::record($keyword, $category, $city, $result['total']);
 
         render('directory/index', [
+            'page'       => 'directory', // body class page-directory (backdrop style in app.css)
             'title'      => 'Search businesses',
             'meta_desc'  => 'Find and connect with businesses in the Ghanshyam Enclave community.',
             'keyword'    => $keyword,

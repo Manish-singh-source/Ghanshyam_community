@@ -11,7 +11,6 @@ use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\CardsController;
 use App\Controllers\Admin\RequestsController;
 use App\Controllers\Admin\ListingsController;
-use App\Controllers\Admin\SearchesController;
 use App\Controllers\Admin\SettingsController;
 use App\Controllers\Admin\ActivityController;
 
@@ -79,9 +78,6 @@ $router->post('/admin/listings/{id}/reactivate', [ListingsController::class, 're
 $router->post('/admin/listings/{id}/delete', [ListingsController::class, 'delete']);
 $router->get('/admin/proof/{id}', [ListingsController::class, 'proof']);
 
-// A6 Search activity
-$router->get('/admin/searches', [SearchesController::class, 'index']);
-$router->get('/admin/searches/export', [SearchesController::class, 'export']);
 
 
 // A8 Settings

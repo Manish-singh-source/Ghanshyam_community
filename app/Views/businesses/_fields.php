@@ -5,7 +5,7 @@
  * @var array $biz @var array $errors @var array $categories @var array $subs
  * @var array $photos  saved photos (logo/cover/gallery/proof rows)
  * @var array $media   files accepted in a failed submit (kept so the user need not re-upload)
- * @var bool $isAdmin  the public form leaves out Year started, Map pin, Timing details, Gallery and Business proof
+ * @var bool $isAdmin  the public form leaves out Map pin, Timing details, Gallery and Business proof
  */
 $isAdmin = $isAdmin ?? false;
 $media = $media ?? [];
@@ -60,14 +60,6 @@ $keptProof = !empty($media['proof']) && $media['proof'] !== $savedProof ? $media
       </select>
       <?= err_msg($errors, 'subcategory_id') ?>
     </div>
-    <?php if ($isAdmin): ?>
-      <div class="field">
-        <label for="year_started">Year started</label>
-        <input id="year_started" name="year_started" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 2020"
-          value="<?= e(val($biz, 'year_started')) ?>" class="<?= err_class($errors, 'year_started') ?>" <?= aria_err($errors, 'year_started') ?>>
-        <?= err_msg($errors, 'year_started') ?>
-      </div>
-    <?php endif; ?>
     <div class="field">
       <label for="services">Services / Products</label>
       <input id="services" name="services" type="text" placeholder="Comma separated, e.g. Interiors, 3D design"

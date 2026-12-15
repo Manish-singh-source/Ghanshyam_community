@@ -61,7 +61,6 @@ CREATE TABLE IF NOT EXISTS businesses (
   owner_name VARCHAR(60) NOT NULL,
   category_id INT UNSIGNED NULL,
   subcategory_id INT UNSIGNED NULL,
-  year_started SMALLINT NULL,
   about TEXT NOT NULL,
   services TEXT NULL,                -- JSON array
   mobile VARCHAR(10) NOT NULL,

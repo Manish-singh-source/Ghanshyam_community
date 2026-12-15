@@ -102,6 +102,7 @@ class BusinessController
         if (!$biz || ($biz['status'] !== 'Live' && !current_admin())) not_found();
         $photos = Business::photos((int)$biz['id']);
         render('businesses/show', [
+            'page'      => 'business', // body class page-business (backdrop style in app.css)
             'title'     => $biz['business_name'] . ' — ' . ($biz['category_name'] ?? 'Business') . ' in ' . $biz['city'],
             'meta_desc' => mb_substr($biz['about'], 0, 155),
             'og_image'  => $photos['cover']['file_path'] ?? ($photos['logo']['file_path'] ?? null),
