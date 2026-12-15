@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------
+# Ghanshyam Enclave — files that must never go into Git
+# ---------------------------------------------------------------
+
+# Server-specific settings (DB login, mail). Copy config/config.example.php
+# to config/config.php on each machine and fill it in.
+config/config.php
+
+# User uploads: photos, logos, QR codes. Keep the folders, their
+# placeholders and the .htaccess that blocks scripts in uploads.
+public/uploads/**
+!public/uploads/**/
+!public/uploads/.htaccess
+!public/uploads/**/.gitkeep
+
+# Private files: business proof documents, email/SMS logs, cache.
+# Keep the folders, their placeholders and storage/.htaccess.
+storage/**
+!storage/**/
+!storage/.htaccess
+!storage/**/.gitkeep
+
+# Design references (24 MB of mockups). Delete this line to include them.
+reference/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,7 @@
+# Only the public/ folder is reachable from the web.
+# app/, config/, database/, storage/ stay private.
+Options -Indexes
+RewriteEngine On
+
+RewriteRule ^public/ - [L]
+RewriteRule ^(.*)$ public/$1 [L]
