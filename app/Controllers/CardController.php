@@ -8,6 +8,7 @@ use App\Models\Card;
 use App\Models\Category;
 use App\Services\Captcha;
 use App\Services\Mailer;
+use App\Services\Uploader;
 
 /** Feature 1: Get Your First Business Digital Card */
 class CardController
@@ -19,18 +20,31 @@ class CardController
 
     public function store(): void
     {
+        // The home page popup sends the form in the background and shows errors in place
+        $ajax = ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'fetch';
+        if ($ajax && !hash_equals(csrf_token(), (string)($_POST['_csrf'] ?? ''))) {
+            json_out(['ok' => false, 'errors' => ['form' => 'Your session expired. Please refresh the page and try again.']], 403);
+        }
         csrf_check();
         $input = $_POST;
         $input['slug'] = $this->autoSlug((string)($input['full_name'] ?? ''));
         $errors = [];
 
-        if (honeypot_tripped()) redirect('');
+        if (honeypot_tripped()) {
+            if ($ajax) json_out(['ok' => true, 'redirect' => url('')]);
+            redirect('');
+        }
         if (!Captcha::check('card', $_POST['captcha'] ?? null)) $errors['captcha'] = 'The code did not match. Please type the new code shown.';
 
         [$data, $vErrors] = Card::validate($input, $_FILES);
         $errors = array_merge($vErrors, $errors);
         if (!$errors && rate_limited('card')) $errors['form'] = 'Too many cards were created from your connection. Please try again in an hour.';
         if ($errors) {
+            if ($ajax) {
+                // The browser still holds the chosen files and sends them again: drop this attempt's copies
+                foreach (['photo', 'logo'] as $k) Uploader::deletePublic($data[$k] ?? null);
+                json_out(['ok' => false, 'errors' => $errors], 422);
+            }
             http_response_code(422);
             $this->form(array_merge($input, ['photo' => $data['photo'] ?? null, 'logo' => $data['logo'] ?? null]), $errors);
             return;
@@ -38,6 +52,7 @@ class CardController
 
         $id = Card::create($data);
         $_SESSION['my_cards'][] = $id;
+        if ($ajax) json_out(['ok' => true, 'redirect' => url('card-created/' . $data['slug'])]);
         redirect('card-created/' . $data['slug']);
     }
 

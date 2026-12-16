@@ -33,7 +33,12 @@ class BusinessController
     public function store(): void
     {
         csrf_check();
-        if (honeypot_tripped()) redirect('');
+        // Sent from the home page popup (an iframe): errors stay in the popup, success opens full page
+        $embed = !empty($_POST['embed']);
+        if (honeypot_tripped()) {
+            if ($embed) $this->leaveFrame(url(''));
+            redirect('');
+        }
 
         $token = (string)($_POST['resubmit_token'] ?? '');
         $existing = $token !== '' ? Business::findByToken($token) : null;
@@ -53,7 +58,7 @@ class BusinessController
             http_response_code(422);
             $input = $_POST;
             $input['hours'] = list_json($data['hours']);
-            $this->form($input, $errors, $oldPhotos, $token, $media);
+            $this->form($input, $errors, $oldPhotos, $token, $media, $embed);
             return;
         }
 
@@ -71,7 +76,18 @@ class BusinessController
             . "Mobile: " . format_mobile($data['mobile']) . "\nEmail: {$data['email']}\nCity: {$data['city']}\n\nReview it: " . abs_url('admin/listings/' . $id)
         );
         $_SESSION['listing_done'] = true;
+        if ($embed) $this->leaveFrame(url('list-business/thanks'));
         redirect('list-business/thanks');
+    }
+
+    /** Inside the popup iframe: open $to in the whole browser window instead of the frame. */
+    private function leaveFrame(string $to): void
+    {
+        $js = json_encode($to, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        echo '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            . '<script>(window.top || window).location.href = ' . $js . ';</script></head>'
+            . '<body><p><a href="' . e($to) . '" target="_top">Continue</a></p></body></html>';
+        exit;
     }
 
     private function form(array $biz, array $errors, ?array $photos, string $token, array $media = [], bool $embed = false): void

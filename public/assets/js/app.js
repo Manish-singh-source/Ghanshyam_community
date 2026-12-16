@@ -249,8 +249,67 @@
       stepPrev.hidden = true; stepEdit.hidden = false;
       cardForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    cardForm.addEventListener('submit', function () {
+    var inPopup = !!cardForm.closest('dialog');
+    var sending = false;
+    // Clear the errors shown by the last background submit
+    var clearErrors = function () {
+      $$('.field-error, .alert-error', cardForm).forEach(function (el) { el.remove(); });
+      $$('.is-invalid', cardForm).forEach(function (el) { el.classList.remove('is-invalid'); });
+      $$('[aria-invalid]', cardForm).forEach(function (el) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });
+    };
+    // Mark each field the server rejected, the same way the full page does
+    var showErrors = function (errors) {
+      clearErrors();
+      var general = [];
+      Object.keys(errors).forEach(function (k) {
+        var el = cardForm.elements[k];
+        if (el && el.length && !el.tagName) el = el[0]; // radio/checkbox groups
+        if (!el || k === 'form') { general.push(errors[k]); return; }
+        var box = el.closest('.upload, .field, .check') || el.parentNode;
+        if (el.type === 'file' || el.type === 'checkbox') box.classList.add('is-invalid'); else el.classList.add('is-invalid');
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', 'err-' + k);
+        var p = document.createElement('p');
+        p.className = 'field-error'; p.id = 'err-' + k; p.textContent = errors[k];
+        if (box.classList.contains('check')) box.insertAdjacentElement('afterend', p); else box.appendChild(p);
+      });
+      var a = document.createElement('div');
+      a.className = 'alert alert-error'; a.setAttribute('role', 'alert'); a.tabIndex = -1;
+      a.textContent = general.length ? general.join(' ') : 'Please check the highlighted fields.';
+      cardForm.insertBefore(a, cardForm.querySelector('[data-step="edit"]'));
+      // back to the form if they submitted from the preview step
+      stepPrev.hidden = true; stepEdit.hidden = false;
+      var first = $('[aria-invalid="true"]', cardForm);
+      (first || a).focus({ preventScroll: true });
+      ((first && first.closest('.field, .upload, .check')) || a).scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    var newCaptcha = function () {
+      var img = $('[data-captcha-img]', cardForm);
+      if (img) img.src = img.src.split('?')[0] + '?t=' + Date.now();
+      if (cardForm.elements.captcha) cardForm.elements.captcha.value = '';
+    };
+    cardForm.addEventListener('submit', function (e) {
       if (wa) wa.disabled = false; // let the server see the value
+      if (!inPopup || !window.fetch || !window.FormData) return; // full page: normal submit
+      e.preventDefault();
+      if (sending) return;
+      sending = true;
+      var buttons = $$('button[type=submit]', cardForm);
+      buttons.forEach(function (b) { b.disabled = true; b.setAttribute('data-label', b.innerHTML); b.textContent = 'Submitting…'; });
+      var done = function () {
+        sending = false;
+        buttons.forEach(function (b) { b.disabled = false; b.innerHTML = b.getAttribute('data-label'); });
+        if (same && same.checked && wa) wa.disabled = true;
+      };
+      fetch(cardForm.action, { method: 'POST', body: new FormData(cardForm), credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch', 'Accept': 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.ok) { window.location.href = d.redirect; return; }
+          done(); newCaptcha(); showErrors(d.errors || {});
+        })
+        .catch(function () {
+          done(); newCaptcha(); showErrors({ form: 'Could not send the form. Please check your connection and try again.' });
+        });
     });
   }
 

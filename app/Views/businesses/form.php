@@ -9,8 +9,9 @@
 <?php endif; ?>
 
 <div class="container">
-  <form class="glass form-card" method="post" action="<?= e(url('list-business')) ?>" enctype="multipart/form-data" novalidate data-listing-form<?= $embed ? ' target="_top"' : '' ?>>
+  <form class="glass form-card" method="post" action="<?= e(url('list-business')) ?>" enctype="multipart/form-data" novalidate data-listing-form>
     <?= csrf_field() ?>
+    <?php if ($embed): ?><input type="hidden" name="embed" value="1"><?php endif; ?>
     <?php if ($token): ?>
       <input type="hidden" name="resubmit_token" value="<?= e($token) ?>">
       <div class="alert alert-warn"><?= icon('info') ?>

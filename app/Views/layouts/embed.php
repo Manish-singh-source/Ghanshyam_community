@@ -1,7 +1,8 @@
 <?php
 /**
  * Bare layout for forms shown inside a home page popup (an <iframe>).
- * No header, footer or backdrop; forms post with target="_top" so the result opens as a full page.
+ * No header, footer or backdrop. Forms post inside the frame, so errors stay in the popup;
+ * on success the controller opens the next page in the whole window (BusinessController::leaveFrame).
  * @var string $content
  */
 ?>

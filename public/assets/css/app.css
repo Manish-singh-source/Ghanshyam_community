@@ -183,24 +183,18 @@ hr {
   height: 300px;
 }
 
+/* Every page, every screen size: the photo is pinned behind the whole page with
+   no white fade, so long pages never turn white towards the top or bottom. */
 .site .scene,
 .admin .scene {
-  height: max(100vh, 720px);
+  position: fixed;
+  inset: 0;
+  height: auto;
 }
 
-/* Admin pages, desktop: photo pinned behind the page with no fade, so long
-   pages (e.g. a listing review) do not turn white towards the bottom.
-   Phones keep their own backdrop rules (max-width: 820px block). */
-@media (min-width: 821px) {
-  .admin .scene {
-    position: fixed;
-    inset: 0;
-    height: auto;
-  }
-
-  .admin .scene::after {
-    background: none;
-  }
+.site .scene::after,
+.admin .scene::after {
+  background: none;
 }
 
 /* .page-home .scene::after {
@@ -1675,19 +1669,6 @@ input:disabled {
 }
 
 /* ---------- directory (designed to match the home page) ---------- */
-/* Desktop: pin the photo behind the page (no fade to white at the bottom).
-   Phones keep their own backdrop rules (max-width: 820px block). */
-@media (min-width: 821px) {
-  .site.page-directory .scene {
-    position: fixed;
-    inset: 0;
-    height: auto;
-  }
-
-  .site.page-directory .scene::after {
-    background: none;
-  }
-}
 
 .ds-hero {
   padding: 4px 0 30px;
@@ -2445,18 +2426,6 @@ input:disabled {
 }
 
 /* ---------- public business page (designed to match the home and search pages) ---------- */
-/* Desktop: photo pinned behind the page, no fade (phones use the max-width: 820px rules) */
-@media (min-width: 821px) {
-  .site.page-business .scene {
-    position: fixed;
-    inset: 0;
-    height: auto;
-  }
-
-  .site.page-business .scene::after {
-    background: none;
-  }
-}
 
 .bz-hero {
   padding: 4px 0 30px;
@@ -3599,27 +3568,12 @@ button.bz-share {
     border-top: 1px solid rgba(11, 47, 122, .14);
   }
 
-  .site .scene::after,
-  .admin .scene::after {
-    background: none;
-  }
-
+  /* full photo behind the whole screen: no plain band at the top, no fade */
   .site .scene-img,
   .admin .scene-img {
     opacity: 1;
-    top: 400px;
-    height: calc(100% - 400px);
     width: 100%;
     background-position: 70% 100%;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 22%);
-  }
-
-  /* stretch the backdrop to the full page height so it reaches the footer */
-  .site .scene,
-  .admin .scene {
-    inset: 0;
-    height: auto;
   }
 
   /* .home-hero {
@@ -3836,13 +3790,6 @@ button.bz-share {
     padding: 8px 14px;
     font-size: 13.5px;
     gap: 6px;
-  }
-
-  /* Home only: start the building right under the headline (instead of
-     400px down) so there is no empty sky between the title and the tabs. */
-  .page-home .scene-img {
-    top: 260px;
-    height: calc(100% - 260px);
   }
 }
 
