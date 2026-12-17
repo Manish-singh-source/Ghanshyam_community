@@ -316,14 +316,30 @@
   /* ---------- home background video ---------- */
   // Less motion asked for: stop the video (CSS hides it and shows the photo)
   var bgVideo = $('[data-bg-video]');
-  // Phones: show the upright still while the upright video loads
-  if (bgVideo && bgVideo.getAttribute('data-poster-mobile') && window.matchMedia && window.matchMedia('(max-width: 820px)').matches) {
-    bgVideo.poster = bgVideo.getAttribute('data-poster-mobile');
-  }
-  if (bgVideo && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var lessMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (bgVideo && lessMotion) {
     bgVideo.removeAttribute('autoplay');
     bgVideo.preload = 'none';
     bgVideo.pause();
+  }
+  // Phones (up to 820px) get the upright clip and still. The browser only picks a <source> when the
+  // video loads, so when the window crosses 820px (rotating a tablet, resizing, DevTools phone view)
+  // reload it: load() picks the source again, so the right clip plays without refreshing the page.
+  var mobilePoster = bgVideo && bgVideo.getAttribute('data-poster-mobile');
+  if (mobilePoster && window.matchMedia) {
+    var desktopPoster = bgVideo.getAttribute('poster');
+    var phoneQuery = window.matchMedia('(max-width: 820px)');
+    var setPoster = function () { bgVideo.poster = phoneQuery.matches ? mobilePoster : desktopPoster; };
+    setPoster();
+    var onWidthChange = function () {
+      setPoster();
+      if (lessMotion) return; // video is hidden and stopped; nothing to swap
+      bgVideo.load();
+      var p = bgVideo.play();
+      if (p && p.catch) p.catch(function () {}); // autoplay refused: the still stays up
+    };
+    if (phoneQuery.addEventListener) phoneQuery.addEventListener('change', onWidthChange);
+    else if (phoneQuery.addListener) phoneQuery.addListener(onWidthChange); // older Safari
   }
 
   /* ---------- popups (<dialog>) ---------- */
