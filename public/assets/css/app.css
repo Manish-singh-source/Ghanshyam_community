@@ -1718,149 +1718,156 @@ input:disabled {
 }
 
 .ds {
-  padding-bottom: 56px;
+  padding-bottom: 1px;
 }
 
-/* search strip: translucent glass with thin dividers (home action bar) */
+/* search: one glass bar (search box | Filters | Search); category and city open in a panel under it */
 .ds-search {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .8fr) auto;
-  align-items: stretch;
-  padding: 14px 10px;
+  position: relative;
+  z-index: 30; /* keeps the Filters panel above the result cards */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 20px;
   background: rgba(255, 255, 255, .62);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
   border: 1px solid rgba(255, 255, 255, .9);
-  border-radius: var(--radius);
+  border-radius: 999px;
   box-shadow: var(--shadow);
 }
 
-.ds-seg {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
+.ds-q {
+  flex: 1;
   min-width: 0;
-  padding: 4px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   cursor: text;
 }
 
-.ds-seg+.ds-seg {
-  border-left: 1px solid rgba(11, 47, 122, .14);
-}
-
-.ds-seg-label {
-  font: 600 11.5px/1.3 var(--font-head);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--navy-dark);
-}
-
-.ds-seg-field {
-  position: relative;
-  display: block;
-}
-
-.ds-seg-field .ic {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 18px;
-  height: 18px;
+.ds-q .ic {
+  flex: none;
+  width: 19px;
+  height: 19px;
   color: var(--navy-2);
-  pointer-events: none;
 }
 
-.ds .ds-seg-field input,
-.ds .ds-seg-field select {
-  min-height: 38px;
-  padding: 4px 4px 4px 28px;
+.ds .ds-q input {
+  min-height: 44px;
+  padding: 0;
   border: 0;
-  border-bottom: 1.5px solid transparent;
   border-radius: 0;
-  background-color: transparent;
+  background: transparent;
   box-shadow: none;
   font: 500 16px/1.3 var(--font-head);
   color: var(--ink);
-  cursor: pointer;
 }
 
-.ds .ds-seg-field input {
-  cursor: text;
-}
-
-.ds .ds-seg-field select {
-  padding-right: 28px;
-  background-position: right 0 center;
-  text-overflow: ellipsis;
-}
-
-.ds .ds-seg-field input::placeholder {
-  color: #7d8aa6;
+.ds .ds-q input::placeholder {
+  color: #6b7a99;
   font-weight: 400;
 }
 
-.ds .ds-seg-field input:focus,
-.ds .ds-seg-field select:focus {
-  border-bottom-color: var(--cyan);
+.ds .ds-q input:focus {
+  outline: none;
   box-shadow: none;
 }
 
-.ds-seg-go {
-  justify-content: center;
-  cursor: default;
+.ds-search:focus-within {
+  border-color: var(--cyan);
 }
 
-.ds-seg-go .btn {
-  min-height: 48px;
-  padding-inline: 28px;
+/* Filters button (the <summary> of a <details>) */
+.ds-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 47, 122, .18);
+  background: rgba(255, 255, 255, .7);
+  color: var(--navy-dark);
+  font: 600 14px/1 var(--font-body);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background .15s ease, border-color .15s ease;
 }
 
-.ds-seg-go .ic {
+.ds-more-btn::-webkit-details-marker {
+  display: none;
+}
+
+.ds-more-btn:hover,
+.ds-more[open] .ds-more-btn {
+  background: #fff;
+  border-color: rgba(11, 47, 122, .35);
+}
+
+.ds-more-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.ds-more-btn .ic {
   width: 17px;
   height: 17px;
 }
 
-/* category chips under the strip */
-.ds-chips {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 2px 2px 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, #000 92%, transparent);
-}
-
-.ds-chips::-webkit-scrollbar {
-  display: none;
-}
-
-.ds-chip {
-  flex: none;
-  padding: 8px 16px;
+.ds-more-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, .95);
-  color: var(--navy-dark);
-  font: 500 13px/1.2 var(--font-head);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background .15s ease, color .15s ease;
-}
-
-.ds-chip:hover {
-  background: #fff;
-}
-
-.ds-chip.is-on {
-  background: linear-gradient(180deg, var(--navy-2), var(--navy));
-  border-color: var(--navy);
+  background: var(--navy);
   color: #fff;
+  font-size: 11.5px;
+}
+
+/* the panel drops down under the bar, lined up with its right edge */
+.ds-more-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 20;
+  width: min(440px, 100%);
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(6, 22, 64, .22);
+}
+
+.ds-field {
+  display: grid;
+  gap: 6px;
+}
+
+.ds-field span {
+  font: 600 12.5px/1.2 var(--font-body);
+  color: var(--navy-dark);
+}
+
+.ds-more-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.ds-go {
+  min-height: 44px;
+  padding-inline: 24px;
+}
+
+.ds-go .ic {
+  width: 17px;
+  height: 17px;
 }
 
 /* results header */
@@ -1997,36 +2004,6 @@ input:disabled {
 }
 
 /* tablets: strip becomes keyword on top, category | city, then the button */
-@media (max-width: 900px) {
-  .ds-search {
-    grid-template-columns: 1fr 1fr;
-    padding: 8px;
-  }
-
-  .ds-seg {
-    padding: 12px 16px;
-  }
-
-  .ds-seg-q {
-    grid-column: 1 / -1;
-    border-bottom: 1px solid rgba(11, 47, 122, .12);
-  }
-
-  .ds-seg-q+.ds-seg {
-    border-left: 0;
-  }
-
-  .ds-seg-go {
-    grid-column: 1 / -1;
-    border-left: 0 !important;
-    padding: 8px;
-  }
-
-  .ds-seg-go .btn {
-    width: 100%;
-  }
-}
-
 @media (max-width: 640px) {
   .ds-hero {
     padding-bottom: 22px;
@@ -2036,13 +2013,62 @@ input:disabled {
     margin-bottom: 18px;
   }
 
-  .ds-seg {
-    padding: 10px 12px;
+  /* phones: a solid white search box on its own row, then Filters and Search side by side.
+     (form.ds-search outranks the .has-video glass rule further down) */
+  .ds form.ds-search {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
-  .ds .ds-seg-field input,
-  .ds .ds-seg-field select {
-    font-size: 15px;
+  .ds-q {
+    flex: 1 1 100%;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1.5px solid #fff;
+    box-shadow: 0 8px 24px rgba(6, 22, 64, .25);
+  }
+
+  .ds-search:focus-within .ds-q {
+    border-color: var(--cyan);
+  }
+
+  .ds .ds-q input {
+    min-height: 50px;
+    font-size: 16px; /* 16px stops iPhones zooming in when the box is tapped */
+  }
+
+  /* two equal halves (padding would otherwise make Search wider) */
+  .ds-more,
+  .ds-go {
+    flex: 0 0 calc(50% - 5px);
+    min-width: 0;
+  }
+
+  .ds-more-btn,
+  .ds-go {
+    justify-content: center;
+    min-height: 46px;
+    border-radius: 12px;
+  }
+
+  .ds-more-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, .92);
+    border-color: #fff;
+  }
+
+  /* the panel opens under the two buttons, full width */
+  .ds-more-panel {
+    width: 100%;
+    top: calc(100% + 8px);
   }
 
   .ds-bar {
@@ -2360,32 +2386,182 @@ input:disabled {
   }
 }
 
+/* results as one white list (all screen sizes). Each business is a compact row:
+   logo | name, then "category · city" | Call and WhatsApp buttons.
+   The whole row opens the business page (the name link covers it), so there is no View button.
+   ".ds .results > .result" outranks the card rules above and the .has-video card rule further down. */
+.ds .results {
+  gap: 0;
+  overflow: hidden;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(6, 22, 64, .22);
+}
+
+.ds .results > .result {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 22px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.ds .results > .result + .result {
+  border-top: 1px solid rgba(11, 47, 122, .09);
+}
+
+.ds .results > .result:hover {
+  transform: none;
+  background: #f5f8fd;
+}
+
+.ds .results > .result::before {
+  display: none;
+}
+
+.ds .result-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+
+.ds .result-logo span {
+  font-size: 18px;
+}
+
+/* name on the first line; category · city on the second */
+.ds .result-main {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) max-content; /* a long category shortens with "…", the city stays */
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 3px;
+}
+
+.ds .result-head,
+.ds .result-foot {
+  display: contents;
+}
+
+.ds .result h3 {
+  grid-column: 1 / -1;
+  font-size: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds .result-cat {
+  max-width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.ds .result-meta {
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 0;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.ds .result-meta::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--muted);
+}
+
+.ds .result-meta .ic {
+  display: none;
+}
+
+/* description, services and View are on the business page */
+.ds .result-about,
+.ds .result-tags,
+.ds .result-view {
+  display: none;
+}
+
+.ds .results > .result .result-actions {
+  grid-column: auto;
+  gap: 8px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ds .result-actions .btn-outline {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.ds .result-wa {
+  width: 40px;
+  height: 40px;
+}
+
+/* phones: smaller rows, and Call becomes a round icon button like WhatsApp */
 @media (max-width: 640px) {
-  .result {
-    padding: 16px;
+  .ds .results {
+    border-radius: 18px;
   }
 
-  .result-logo {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
+  .ds .results > .result {
+    gap: 12px;
+    padding: 12px 12px 12px 14px;
   }
 
-  .result-logo span {
-    font-size: 18px;
+  .ds .result-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
   }
 
-  .result h3 {
-    font-size: 17px;
+  .ds .result-logo span {
+    font-size: 16px;
   }
 
-  .result-foot {
-    gap: 6px 16px;
+  .ds .result h3 {
+    font-size: 16px;
   }
 
-  /* too narrow for the service ticks; they are on the business page */
-  .result-tags {
-    display: none;
+  .ds .result-cat,
+  .ds .result-meta {
+    font-size: 12.5px;
+  }
+
+  .ds .results > .result .result-actions {
+    gap: 6px;
+  }
+
+  .ds .result-actions .btn-outline {
+    width: 38px;
+    min-height: 38px;
+    height: 38px;
+    padding: 0;
+    gap: 0;
+    border-radius: 50%;
+    font-size: 0; /* hides the word "Call"; the icon stays and the link keeps its aria-label */
+  }
+
+  .ds .result-wa {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ds .result-actions .ic,
+  .ds .result-wa .ic {
+    width: 17px;
+    height: 17px;
   }
 }
 
@@ -2425,32 +2601,94 @@ input:disabled {
   border-color: var(--navy);
 }
 
-/* ---------- public business page (designed to match the home and search pages) ---------- */
+/* ---------- public business page: a profile card (logo, name, buttons, contact, owner)
+   that stays in view on desktop, with the details (About + Services, Location) beside it.
+   Phones: the card on top, the details under it. ---------- */
 
 .bz-hero {
-  padding: 4px 0 30px;
+  padding: 4px 0 22px;
 }
 
 .bz-hero>.alert {
-  margin-bottom: 18px;
+  margin: 18px 0 0;
 }
 
-.bz-id {
+.bz-top {
   display: flex;
-  align-items: flex-end;
-  gap: 26px;
+  align-items: center;
+  gap: 8px;
+}
+
+.bz-top .dir-back {
+  margin-bottom: 0;
+}
+
+button.bz-share {
+  border: 0;
+  cursor: pointer;
+  padding-left: 12px;
+}
+
+.bz {
+  padding-bottom: 56px;
+}
+
+.bz-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* frosted glass cards (profile and details): the video shows through softly */
+.bz-profile,
+.bz-box {
+  background: rgba(255, 255, 255, .74);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 40px rgba(6, 22, 64, .28), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+/* profile card */
+.bz-profile {
+  position: sticky;
+  top: 20px;
+  overflow: hidden;
+  padding: 30px 26px 24px;
+  text-align: center;
+}
+
+/* cover photo band, only when the business uploaded one; the logo then overlaps it */
+.bz-banner {
+  height: 110px;
+  margin: -30px -26px 0;
+}
+
+.bz-banner + .bz-logo {
+  margin-top: -46px;
+}
+
+.bz-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .bz-logo {
-  flex: none;
   display: grid;
   place-items: center;
-  width: 112px;
-  height: 112px;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto;
+  position: relative;
   border-radius: 26px;
   border: 4px solid rgba(255, 255, 255, .95);
   background: #fff;
-  box-shadow: var(--shadow);
+  /* soft cyan glow so the logo stands out on the glass */
+  box-shadow: 0 0 0 6px rgba(25, 179, 232, .14), 0 12px 28px rgba(6, 22, 64, .22);
   overflow: hidden;
 }
 
@@ -2467,248 +2705,189 @@ input:disabled {
   height: 100%;
   background: linear-gradient(180deg, var(--navy-2), var(--navy));
   color: #fff;
-  font: 600 36px var(--font-head);
+  font: 600 30px var(--font-head);
   letter-spacing: .02em;
 }
 
-.bz-id-text {
-  min-width: 0;
+/* category as a small spaced-out label, the name in the headline style with a cyan last word */
+.bz-cat {
+  margin: 18px 0 0;
+  color: var(--navy-2);
+  font: 600 11.5px/1.4 var(--font-head);
+  letter-spacing: .22em;
+  text-transform: uppercase;
 }
 
-.bz-eyebrow {
-  margin-bottom: 14px;
-}
-
-.bz-eyebrow::after {
-  width: 64px;
-  margin-top: 14px;
-}
-
-/* the home headline style */
-.bz-title {
-  margin: 0;
-  font-weight: 500;
-  font-size: clamp(32px, 4vw, 54px);
-  line-height: 1.06;
-  letter-spacing: -.01em;
+.bz-name {
+  margin: 6px 0 0;
   color: #12398c;
+  font: 500 30px/1.15 var(--font-head);
+  letter-spacing: -.01em;
   word-break: break-word;
 }
 
-.bz-facts {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 16px 0 0;
-  color: var(--navy-dark);
-  font-size: 15px;
-}
-
-.bz-facts>span {
+.bz-sub {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  margin: 8px 0 0;
+  color: var(--navy-dark);
+  font-size: 14px;
 }
 
-.bz-facts .ic {
+.bz-sub .ic {
+  width: 15px;
+  height: 15px;
+  color: var(--navy-2);
+}
+
+/* Call now full width; WhatsApp and Email side by side */
+.bz-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.bz-buttons .btn {
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 14.5px;
+}
+
+.bz-buttons .bz-call {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  font-size: 15.5px;
+}
+
+.bz-buttons .ic {
   width: 17px;
   height: 17px;
-  color: var(--navy-2);
 }
 
-.bz-facts a {
-  color: var(--navy-2);
-  font-weight: 500;
-  text-decoration: none;
+/* contact lines and owner, left aligned under thin lines */
+.bz-contact {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid rgba(11, 47, 122, .12);
+  text-align: left;
 }
 
-.bz-facts a:hover {
-  text-decoration: underline;
-}
-
-.bz-status {
-  padding: 5px 12px;
-  border-radius: 999px;
-  font: 600 12.5px/1.3 var(--font-body);
-}
-
-.bz-status i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.bz-status.is-open {
-  background: #e3f6ea;
-  color: var(--ok);
-}
-
-.bz-status.is-open i {
-  box-shadow: 0 0 0 3px rgba(19, 138, 74, .18);
-}
-
-.bz-status.is-closed {
-  background: #fdecec;
-  color: var(--danger);
-}
-
-.bz {
-  padding-bottom: 56px;
-}
-
-/* contact strip: the search page's glass bar, every section a link */
-.bz-strip {
-  display: flex;
-  align-items: stretch;
-  padding: 14px 10px;
-  background: rgba(255, 255, 255, .62);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  backdrop-filter: blur(16px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, .9);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.bz-seg {
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-  padding: 6px 24px;
-  color: var(--ink);
-  text-decoration: none;
-  border-radius: 14px;
-  transition: background .15s ease;
-}
-
-.bz-seg+.bz-seg {
-  border-left: 1px solid rgba(11, 47, 122, .14);
-  border-radius: 0;
-}
-
-a.bz-seg:hover .bz-seg-value {
-  color: var(--navy-2);
-}
-
-a.bz-seg:hover .bz-seg-value .ic {
-  transform: scale(1.12);
-}
-
-.bz-seg-label {
-  font: 600 11.5px/1.3 var(--font-head);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--navy-dark);
-}
-
-.bz-seg-value {
+.bz-contact li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
-  font: 500 16px/1.3 var(--font-head);
-  transition: color .15s ease;
+  font-size: 14.5px;
 }
 
-.bz-seg-value>span {
+/* each contact line starts with a small round icon chip */
+.bz-contact .ic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(25, 179, 232, .14);
+  color: var(--navy);
+}
+
+.bz-contact a {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.bz-seg-value .ic {
-  flex: none;
-  width: 18px;
-  height: 18px;
+.bz-contact a:hover {
   color: var(--navy-2);
-  transition: transform .15s ease;
+  text-decoration: underline;
 }
 
-.bz-seg-mail {
-  flex-grow: 1.4;
+.bz-owner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(11, 47, 122, .12);
+  text-align: left;
 }
 
-.bz-seg-go {
+.bz-owner-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bz-owner-who small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bz-owner a {
   flex: none;
-  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .85);
+  color: var(--navy);
+  font: 600 13px/1 var(--font-body);
+  text-decoration: none;
+  transition: background .15s ease;
 }
 
-.bz-seg-go .btn {
-  min-height: 48px;
-  padding-inline: 28px;
+.bz-owner a:hover {
+  background: #fff;
 }
 
-.bz-seg-go .ic {
-  width: 17px;
-  height: 17px;
+.bz-owner .ic {
+  width: 15px;
+  height: 15px;
 }
 
-.bz-cover {
-  margin-top: 20px;
-  aspect-ratio: 16 / 5;
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  border: 4px solid rgba(255, 255, 255, .9);
-}
-
-.bz-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* body: frosted cards, same as the search result rows */
-.bz-card {
-  position: relative;
-  padding: 26px;
-  background: rgba(255, 255, 255, .9);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, .95);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-}
-
-.bz-grid {
+/* details column */
+.bz-content {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-  margin-top: 20px;
-}
-
-.bz-main,
-.bz-side {
-  display: grid;
-  gap: 20px;
+  gap: 22px;
   min-width: 0;
 }
 
-/* section headings: heading font with the short cyan line */
-.bz-h {
-  font: 500 21px/1.3 var(--font-head);
-  color: var(--ink);
+.bz-box {
+  padding: 26px 28px;
+}
+
+/* section headings: the site's eyebrow (spaced capitals + short cyan line), one size down.
+   ".has-video .bz-box .eyebrow" keeps them navy (the site turns eyebrows white on the video) */
+.bz-box .eyebrow,
+.has-video .bz-box .eyebrow {
   margin: 0 0 16px;
+  color: var(--navy-dark);
+  font-size: 12.5px;
+  letter-spacing: .24em;
 }
 
-.bz-h::after {
-  content: "";
-  display: block;
-  width: 36px;
+.bz-box .eyebrow::after {
+  width: 40px;
   height: 3px;
-  margin-top: 9px;
-  border-radius: 3px;
-  background: var(--cyan);
+  margin-top: 10px;
 }
 
-.bz-h-sm {
-  font-size: 17px;
-  margin-top: 26px;
+.bz-box .eyebrow.bz-h-gap {
+  margin-top: 28px;
 }
 
 .bz-h-row {
@@ -2718,76 +2897,48 @@ a.bz-seg:hover .bz-seg-value .ic {
   gap: 12px;
 }
 
-.bz-h-row .btn .ic {
+.bz-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy-2);
+  font: 600 14px/1 var(--font-body);
+  text-decoration: none;
+}
+
+.bz-dir:hover {
+  text-decoration: underline;
+}
+
+.bz-dir .ic {
   width: 15px;
   height: 15px;
 }
 
 .bz-about {
   margin: 0;
-  color: var(--text);
-  font-size: 15.5px;
-  line-height: 1.75;
-}
-
-/* at a glance */
-.bz-facts-list {
-  margin: 0;
-}
-
-.bz-facts-list div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 11px 0;
-  font-size: 14px;
-}
-
-.bz-facts-list div+div {
-  border-top: 1px dashed #e3eaf4;
-}
-
-.bz-facts-list dt {
-  color: var(--muted);
-}
-
-.bz-facts-list dd {
-  margin: 0;
-  min-width: 0;
   color: var(--ink);
-  font-weight: 500;
-  text-align: right;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.bz-facts-list a {
-  color: var(--navy-2);
-  text-decoration: none;
-}
-
-.bz-facts-list a:hover {
-  text-decoration: underline;
+  font-size: 15.5px;
+  line-height: 1.7;
 }
 
 .bz-services {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
   padding: 0;
 }
 
 .bz-services li {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 14px;
-  border-radius: 14px;
-  background: #f4f8fd;
-  border: 1px solid #e6eef8;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .8);
+  border: 1px solid rgba(255, 255, 255, .95);
   color: var(--navy-dark);
   font-size: 14px;
   font-weight: 500;
@@ -2795,46 +2946,20 @@ a.bz-seg:hover .bz-seg-value .ic {
 
 .bz-services .ic {
   flex: none;
-  width: 22px;
-  height: 22px;
-  padding: 4px;
-  border-radius: 50%;
-  background: var(--cyan);
-  color: #fff;
+  width: 15px;
+  height: 15px;
+  color: var(--cyan);
   stroke-width: 3;
-}
-
-.bz-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 10px;
-}
-
-.bz-gallery a {
-  display: block;
-  aspect-ratio: 4 / 3;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.bz-gallery img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .3s ease;
-}
-
-.bz-gallery a:hover img {
-  transform: scale(1.05);
 }
 
 .bz-address {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  margin: 0 0 14px;
-  color: var(--text);
-  font-size: 14px;
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
 .bz-address .ic {
@@ -2846,11 +2971,12 @@ a.bz-seg:hover .bz-seg-value .ic {
 }
 
 .bz-map {
-  aspect-ratio: 16 / 7;
+  height: 280px;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #e6eef8;
+  border: 4px solid rgba(255, 255, 255, .9);
   background: #eef3f8;
+  box-shadow: 0 6px 18px rgba(6, 22, 64, .12);
 }
 
 .bz-map iframe {
@@ -2858,362 +2984,68 @@ a.bz-seg:hover .bz-seg-value .ic {
   width: 100%;
   height: 100%;
   border: 0;
+  /* its own drawing layer: Chrome can leave a map inside a frosted-glass (backdrop-filter) box half-drawn */
+  transform: translateZ(0);
 }
 
-/* sidebar: hours */
-.bz-hours {
-  margin: 0;
-}
-
-.bz-hours div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  font-size: 14px;
-}
-
-.bz-hours div+div {
-  margin-top: 2px;
-}
-
-.bz-hours div.is-today {
-  background: var(--cyan-soft);
-}
-
-.bz-hours dt {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.bz-hours dt em {
-  margin-left: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--navy);
-  color: #fff;
-  font: 600 10.5px/1.4 var(--font-body);
-  font-style: normal;
-  vertical-align: 1px;
-}
-
-.bz-hours dd {
-  margin: 0;
-  color: var(--text);
-}
-
-.bz-hours dd.is-closed {
-  color: var(--danger);
-  font-weight: 600;
-}
-
-/* sidebar: link to the owner's digital card */
-.bz-owner {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
-  color: var(--ink);
-  text-decoration: none;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.bz-owner:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-
-.bz-owner i {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, var(--navy-2), var(--navy));
-  color: #fff;
-}
-
-.bz-owner i .ic {
-  width: 20px;
-  height: 20px;
-}
-
-.bz-owner span {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.bz-owner b {
-  font: 600 15px/1.3 var(--font-head);
-}
-
-.bz-owner small {
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
-.bz-owner>.ic {
-  width: 18px;
-  height: 18px;
-  color: var(--navy-2);
-}
-
-/* tablets: strip becomes two rows, one column, hours first */
-@media (max-width: 960px) {
-  .bz-strip {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 8px;
+/* tablets and phones: one column, the profile card first */
+@media (max-width: 900px) {
+  .bz-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
-  .bz-seg {
-    padding: 12px 16px;
+  .bz-profile {
+    position: static;
   }
 
-  .bz-seg-mail {
-    grid-column: 1 / -1;
-    order: -1;
-    border-left: 0 !important;
-    border-bottom: 1px solid rgba(11, 47, 122, .12);
+  .bz-content {
+    gap: 16px;
   }
-
-  .bz-seg:first-child {
-    border-left: 0;
-  }
-
-  .bz-seg-go {
-    grid-column: 1 / -1;
-    border-left: 0 !important;
-    padding: 8px;
-  }
-
-  .bz-seg-go .btn {
-    width: 100%;
-  }
-
-  /* one column: hours first, the summary card last */
-  .bz-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-  }
-
-  .bz-main,
-  .bz-side {
-    display: contents;
-  }
-
-  .bz-c-hours { order: 1; }
-  .bz-c-about { order: 2; }
-  .bz-c-photos { order: 3; }
-  .bz-c-loc { order: 4; }
-  .bz-owner { order: 5; }
-  .bz-c-glance { order: 6; }
 }
 
 @media (max-width: 640px) {
   .bz-hero {
-    padding-bottom: 22px;
+    padding-bottom: 16px;
   }
 
-  .bz-id {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
+  .bz-profile {
+    padding: 24px 18px 18px;
+    border-radius: 18px;
+  }
+
+  .bz-banner {
+    height: 90px;
+    margin: -24px -18px 0;
+  }
+
+  .bz-banner + .bz-logo {
+    margin-top: -40px;
   }
 
   .bz-logo {
-    width: 76px;
-    height: 76px;
-    border-radius: 20px;
-    border-width: 3px;
+    width: 80px;
+    height: 80px;
+    border-radius: 22px;
   }
 
   .bz-logo span {
-    font-size: 25px;
-  }
-
-  .bz-facts {
-    gap: 8px 14px;
-    font-size: 14px;
-  }
-
-  /* phones: one contact field per row, so numbers stay on one line */
-  .bz-strip {
-    grid-template-columns: 1fr;
-  }
-
-  .bz-seg {
-    padding: 10px 12px;
-  }
-
-  .bz-seg,
-  .bz-seg+.bz-seg {
-    border-left: 0;
-    border-radius: 0;
-  }
-
-  .bz-seg:not(.bz-seg-go) {
-    border-bottom: 1px solid rgba(11, 47, 122, .12);
-  }
-
-  .bz-seg-value {
-    white-space: nowrap;
-  }
-
-  .bz-seg-value {
-    font-size: 15px;
-  }
-
-  .bz-card {
-    padding: 20px 18px;
-  }
-
-  .bz-h {
-    font-size: 19px;
-  }
-
-  .bz-services {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .bz-services li {
-    gap: 8px;
-    padding: 9px 10px;
-    font-size: 13px;
-  }
-
-  .bz-map {
-    aspect-ratio: 4 / 3;
-  }
-
-  .bz-h-row .btn {
-    padding-inline: 12px;
-  }
-}
-
-/* ---- polish: share pill, readable headline, stat tiles, map label, sticky sidebar ---- */
-.bz-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 26px;
-}
-
-.bz-top .dir-back {
-  margin-bottom: 0;
-}
-
-button.bz-share {
-  border: 0;
-  cursor: pointer;
-  padding-left: 12px;
-}
-
-/* desktop: the sidebar stays in view while scrolling */
-@media (min-width: 821px) {
-  .bz-side {
-    position: sticky;
-    top: 20px;
-  }
-}
-
-.bz-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.bz-stats div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 12px 14px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #f3f8fe, #eaf3fc);
-  border: 1px solid #e1ecf8;
-  text-align: center;
-}
-
-.bz-stats b {
-  font: 500 32px/1 var(--font-head);
-  color: #12398c;
-  letter-spacing: -.01em;
-}
-
-.bz-stats b small {
-  font-size: 20px;
-  color: var(--cyan);
-  font-weight: 600;
-}
-
-.bz-stats span {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.3;
-}
-
-/* map: the address sits on the map as a glass label */
-.bz-map {
-  position: relative;
-}
-
-.bz-map .bz-address {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  z-index: 1;
-  margin: 0;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .92);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 6px 18px rgba(11, 47, 122, .14);
-  font-size: 13.5px;
-  line-height: 1.45;
-}
-
-@media (max-width: 640px) {
-  .bz-top {
-    margin-bottom: 18px;
-  }
-
-  .bz-stats b {
     font-size: 26px;
   }
 
-  .bz-stats div {
-    padding: 14px 6px 12px;
+  .bz-name {
+    font-size: 26px;
+  }
+
+  .bz-box {
+    padding: 20px 18px;
+    border-radius: 18px;
   }
 
   .bz-map {
-    aspect-ratio: auto;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .bz-map iframe {
-    height: 240px;
-  }
-
-  /* phones: the address goes under the map instead of over it */
-  .bz-map .bz-address {
-    position: static;
-    order: 2;
-    border-radius: 0;
-    box-shadow: none;
-    background: #f4f8fd;
+    height: 220px;
   }
 }
-
 
 /* ---------- business page ---------- */
 .biz-head {
@@ -3726,6 +3558,7 @@ button.bz-share {
    stacked boxes, so the building backdrop stays visible. Only applies
    when app.js has set .has-tabs; without JS all three stay stacked. */
 @media (max-width: 640px) {
+
   /* Column: the open tab's details sit ABOVE the tab bar (order) */
   .home-actions.has-tabs {
     display: flex;
@@ -3823,6 +3656,7 @@ button.bz-share {
     transition: none !important;
   }
 }
+
 /* ---------- background video on every public page (people networking) ---------- */
 .scene-video {
   position: absolute;
@@ -3843,20 +3677,17 @@ button.bz-share {
   background: rgba(255, 255, 255, .9);
 }
 
-.has-video .ds-add,
-.has-video .ds-chip:not(.is-on) {
+.has-video .ds-add {
   background: rgba(255, 255, 255, .92);
 }
 
 /* panels (forms, cards, details) near-solid white so they don't turn grey over the dark video */
 .has-video .glass,
-.has-video .ds-search,
-.has-video .bz-strip {
+.has-video .ds-search {
   background: rgba(255, 255, 255, .7);
 }
 
 .has-video .result,
-.has-video .bz-card,
 .has-video .ds-empty {
   background: rgba(255, 255, 255, .96);
 }
@@ -3876,41 +3707,36 @@ button.bz-share {
 
 /* Text that sits straight on the video turns white (desktop and phones) */
 .has-video .site-header .logo,
-  .has-video .header-eyebrow,
-  .has-video .eyebrow,
-  .has-video .home-title,
-  .has-video .page-head h1,
-  .has-video .page-head .lead,
-  .has-video .back-link,
-  .has-video .ds-title,
-  .has-video .ds-lead,
-  .has-video .ds-count,
-  .has-video .ds-clear,
-  .has-video .bz-title,
-  .has-video .bz-facts,
-  .has-video .bz-facts a,
-  .has-video .bz-facts .ic {
-    color: #fff;
-  }
+.has-video .header-eyebrow,
+.has-video .eyebrow,
+.has-video .home-title,
+.has-video .page-head h1,
+.has-video .page-head .lead,
+.has-video .back-link,
+.has-video .ds-title,
+.has-video .ds-lead,
+.has-video .ds-count,
+.has-video .ds-clear {
+  color: #fff;
+}
 
-  .has-video .ds-count .hl {
-    color: var(--cyan);
-  }
+.has-video .ds-count .hl {
+  color: var(--cyan);
+}
 
-  .has-video .home-title,
-  .has-video .page-head h1,
-  .has-video .ds-title,
-  .has-video .bz-title {
-    text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
-  }
+.has-video .home-title,
+.has-video .page-head h1,
+.has-video .ds-title {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
+}
 
-  .has-video .back-link:hover {
-    color: var(--cyan);
-  }
+.has-video .back-link:hover {
+  color: var(--cyan);
+}
 
-  .has-video .header-divider {
-    background: rgba(255, 255, 255, .5);
-  }
+.has-video .header-divider {
+  background: rgba(255, 255, 255, .5);
+}
 
 /* Phones: the upright video fills the whole screen and stays put while the page scrolls,
    under a navy tint that is darker at the top where the headline sits */
@@ -3932,7 +3758,6 @@ button.bz-share {
   .has-video .home-title,
   .has-video .page-head h1,
   .has-video .ds-title,
-  .has-video .bz-title,
   .has-video .ds-lead,
   .has-video .page-head .lead,
   .has-video .ds-count {

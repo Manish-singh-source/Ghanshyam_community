@@ -20,58 +20,52 @@ $hasFilters = $keyword !== '' || $catId || $city !== '';
   <a class="dir-back" href="<?= e(url('')) ?>"><?= icon('chevron-left') ?> Back to home</a>
   <p class="eyebrow">Business Directory</p>
   <h1 class="ds-title">Find businesses in our <span class="hl">community.</span></h1>
-  <p class="ds-lead">Search the members of <?= e(setting('site_name', 'Ghanshyam Enclave')) ?> by name, service, category or city.</p>
 </section>
 
+<?php $filterCount = ($catId ? 1 : 0) + ($city !== '' ? 1 : 0); ?>
 <div class="container ds">
-  <!-- Search: one glass strip split by thin dividers, like the home page action bar -->
+  <!-- Search: one box + a Filters button; category and city sit in a small panel that opens under it -->
   <form class="ds-search" method="get" action="<?= e(url('directory')) ?>" role="search">
-    <label class="ds-seg ds-seg-q">
-      <span class="ds-seg-label">Keyword</span>
-      <span class="ds-seg-field">
-        <?= icon('search') ?>
-        <input type="search" name="q" value="<?= e($keyword) ?>" placeholder="Business name or service" maxlength="100">
-      </span>
+    <label class="ds-q">
+      <?= icon('search') ?>
+      <input type="search" name="q" value="<?= e($keyword) ?>" placeholder="Search name or service" maxlength="100" aria-label="Search business name or service">
     </label>
-    <label class="ds-seg">
-      <span class="ds-seg-label">Category</span>
-      <span class="ds-seg-field">
-        <?= icon('tag') ?>
-        <select name="category">
-          <option value="">All</option>
-          <?php foreach ($categories as $cat): ?>
-            <option value="<?= (int)$cat['id'] ?>"<?= selected($catId, $cat['id']) ?>><?= e($cat['name']) ?></option>
-            <?php foreach ($subs[(int)$cat['id']] ?? [] as $sc): ?>
-              <option value="<?= (int)$sc['id'] ?>"<?= selected($catId, $sc['id']) ?>>&nbsp;&nbsp;— <?= e($sc['name']) ?></option>
-            <?php endforeach; ?>
-          <?php endforeach; ?>
-        </select>
-      </span>
-    </label>
-    <label class="ds-seg">
-      <span class="ds-seg-label">City</span>
-      <span class="ds-seg-field">
-        <?= icon('pin') ?>
-        <select name="city">
-          <option value="">All</option>
-          <?php foreach ($cities as $c): ?><option<?= selected($city, $c) ?>><?= e($c) ?></option><?php endforeach; ?>
-        </select>
-      </span>
-    </label>
-    <div class="ds-seg ds-seg-go">
-      <button class="btn btn-primary" type="submit">Search <?= icon('arrow-right') ?></button>
-    </div>
-  </form>
 
-  <?php if ($categories): ?>
-    <!-- Quick category chips (top-level categories), one scrollable row -->
-    <nav class="ds-chips" aria-label="Browse by category">
-      <a class="ds-chip<?= $catId ? '' : ' is-on' ?>" href="<?= e($link(['category' => null])) ?>"<?= $catId ? '' : ' aria-current="true"' ?>>All</a>
-      <?php foreach ($categories as $cat): $on = (int)$cat['id'] === $catId; ?>
-        <a class="ds-chip<?= $on ? ' is-on' : '' ?>" href="<?= e($link(['category' => (int)$cat['id']])) ?>"<?= $on ? ' aria-current="true"' : '' ?>><?= e($cat['name']) ?></a>
-      <?php endforeach; ?>
-    </nav>
-  <?php endif; ?>
+    <!-- <details> opens and closes without JS; its selects are still sent with the form while closed -->
+    <details class="ds-more" data-ds-more>
+      <summary class="ds-more-btn" aria-label="Filters<?= $filterCount ? ' (' . $filterCount . ' on)' : '' ?>">
+        <?= icon('filter') ?><span class="ds-more-text">Filters</span>
+        <?php if ($filterCount): ?><span class="ds-more-count"><?= $filterCount ?></span><?php endif; ?>
+      </summary>
+      <div class="ds-more-panel">
+        <label class="ds-field">
+          <span>Category</span>
+          <select name="category">
+            <option value="">All categories</option>
+            <?php foreach ($categories as $cat): ?>
+              <option value="<?= (int)$cat['id'] ?>"<?= selected($catId, $cat['id']) ?>><?= e($cat['name']) ?></option>
+              <?php foreach ($subs[(int)$cat['id']] ?? [] as $sc): ?>
+                <option value="<?= (int)$sc['id'] ?>"<?= selected($catId, $sc['id']) ?>>&nbsp;&nbsp;— <?= e($sc['name']) ?></option>
+              <?php endforeach; ?>
+            <?php endforeach; ?>
+          </select>
+        </label>
+        <label class="ds-field">
+          <span>City</span>
+          <select name="city">
+            <option value="">All cities</option>
+            <?php foreach ($cities as $c): ?><option<?= selected($city, $c) ?>><?= e($c) ?></option><?php endforeach; ?>
+          </select>
+        </label>
+        <div class="ds-more-actions">
+          <?php if ($filterCount): ?><a class="ds-clear" href="<?= e($link(['category' => null, 'city' => null])) ?>">Clear filters</a><?php endif; ?>
+          <button class="btn btn-primary" type="submit">Apply</button>
+        </div>
+      </div>
+    </details>
+
+    <button class="btn btn-primary ds-go" type="submit" aria-label="Search"><span class="ds-go-text">Search</span> <?= icon('arrow-right') ?></button>
+  </form>
 
   <?php if ($total === 0): ?>
     <div class="ds-empty">

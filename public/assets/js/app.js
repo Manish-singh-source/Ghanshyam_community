@@ -342,6 +342,39 @@
     else if (phoneQuery.addListener) phoneQuery.addListener(onWidthChange); // older Safari
   }
 
+  /* ---------- search page: Filters panel ---------- */
+  // It is a <details>, so it opens and closes on its own; this just closes it
+  // when you click elsewhere or press Esc, like a normal dropdown.
+  var dsMore = $('[data-ds-more]');
+  if (dsMore) {
+    document.addEventListener('click', function (e) {
+      if (dsMore.open && !dsMore.contains(e.target)) dsMore.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dsMore.open) {
+        dsMore.open = false;
+        dsMore.querySelector('summary').focus();
+      }
+    });
+  }
+
+  /* ---------- business page: redraw the Google map after a width change ---------- */
+  // The embedded map draws itself for the size it had when it loaded. After the window is resized
+  // (rotating a phone, DevTools phone view) Chrome can leave it half-drawn, so reload it once the
+  // width has settled. Height-only changes (phone address bar showing/hiding) are ignored.
+  var maps = $$('iframe[src*="maps.google.com"]');
+  if (maps.length) {
+    var mapWidth = window.innerWidth, mapTimer;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === mapWidth) return;
+      clearTimeout(mapTimer);
+      mapTimer = setTimeout(function () {
+        mapWidth = window.innerWidth;
+        maps.forEach(function (f) { var src = f.src; f.src = 'about:blank'; f.src = src; });
+      }, 400);
+    });
+  }
+
   /* ---------- popups (<dialog>) ---------- */
   $$('[data-modal-open]').forEach(function (btn) {
     var dlg = document.getElementById(btn.getAttribute('data-modal-open'));
