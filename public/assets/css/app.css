@@ -3568,12 +3568,24 @@ button.bz-share {
     border-top: 1px solid rgba(11, 47, 122, .14);
   }
 
-  /* full photo behind the whole screen: no plain band at the top, no fade */
+  /* Phones: headline sits on a plain light-blue band at the top; the photo
+     starts below it with a soft fade and runs down the full page height. */
+  .site .scene,
+  .admin .scene {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
   .site .scene-img,
   .admin .scene-img {
     opacity: 1;
+    top: 400px;
+    height: calc(100% - 400px);
     width: 100%;
     background-position: 70% 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 22%);
   }
 
   /* .home-hero {
@@ -3791,6 +3803,13 @@ button.bz-share {
     font-size: 13.5px;
     gap: 6px;
   }
+
+  /* Home only: start the building right under the headline (instead of
+     400px down) so there is no empty sky between the title and the tabs. */
+  .page-home .scene-img {
+    top: 260px;
+    height: calc(100% - 260px);
+  }
 }
 
 @media (max-width: 380px) {
@@ -3802,5 +3821,132 @@ button.bz-share {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+/* ---------- background video on every public page (people networking) ---------- */
+.scene-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+/* the photo stays underneath only as the fallback; hidden so it never shows through the video fade */
+.has-video .scene-img {
+  visibility: hidden;
+}
+
+/* bars and pills that sit straight on the video are solid enough to read over moving people */
+.has-video .home-actions {
+  background: rgba(255, 255, 255, .9);
+}
+
+.has-video .ds-add,
+.has-video .ds-chip:not(.is-on) {
+  background: rgba(255, 255, 255, .92);
+}
+
+/* panels (forms, cards, details) near-solid white so they don't turn grey over the dark video */
+.has-video .glass,
+.has-video .ds-search,
+.has-video .bz-strip {
+  background: rgba(255, 255, 255, .7);
+}
+
+.has-video .result,
+.has-video .bz-card,
+.has-video .ds-empty {
+  background: rgba(255, 255, 255, .96);
+}
+
+/* Desktop: video fills the screen under a navy tint; text that sits on it turns white */
+@media (min-width: 821px) {
+  .has-video .scene::after {
+    background: linear-gradient(90deg, rgba(6, 22, 64, .8) 0%, rgba(6, 22, 64, .62) 40%, rgba(6, 22, 64, .45) 75%, rgba(6, 22, 64, .4) 100%);
+  }
+
+  /* home: lighter on the right so the people stay clear */
+  .page-home.has-video .scene::after {
+    background: linear-gradient(90deg, rgba(6, 22, 64, .78) 0%, rgba(6, 22, 64, .55) 38%, rgba(6, 22, 64, .18) 72%, rgba(6, 22, 64, .08) 100%),
+      linear-gradient(180deg, rgba(6, 22, 64, .25) 0%, rgba(6, 22, 64, 0) 30%);
+  }
+}
+
+/* Text that sits straight on the video turns white (desktop and phones) */
+.has-video .site-header .logo,
+  .has-video .header-eyebrow,
+  .has-video .eyebrow,
+  .has-video .home-title,
+  .has-video .page-head h1,
+  .has-video .page-head .lead,
+  .has-video .back-link,
+  .has-video .ds-title,
+  .has-video .ds-lead,
+  .has-video .ds-count,
+  .has-video .ds-clear,
+  .has-video .bz-title,
+  .has-video .bz-facts,
+  .has-video .bz-facts a,
+  .has-video .bz-facts .ic {
+    color: #fff;
+  }
+
+  .has-video .ds-count .hl {
+    color: var(--cyan);
+  }
+
+  .has-video .home-title,
+  .has-video .page-head h1,
+  .has-video .ds-title,
+  .has-video .bz-title {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
+  }
+
+  .has-video .back-link:hover {
+    color: var(--cyan);
+  }
+
+  .has-video .header-divider {
+    background: rgba(255, 255, 255, .5);
+  }
+
+/* Phones: the upright video fills the whole screen and stays put while the page scrolls,
+   under a navy tint that is darker at the top where the headline sits */
+@media (max-width: 820px) {
+  .site.has-video .scene {
+    position: fixed;
+    inset: 0;
+    height: auto;
+  }
+
+  .has-video .scene-video {
+    object-position: 50% 50%;
+  }
+
+  .has-video .scene::after {
+    background: linear-gradient(180deg, rgba(6, 22, 64, .78) 0%, rgba(6, 22, 64, .55) 35%, rgba(6, 22, 64, .3) 65%, rgba(6, 22, 64, .45) 100%);
+  }
+
+  .has-video .home-title,
+  .has-video .page-head h1,
+  .has-video .ds-title,
+  .has-video .bz-title,
+  .has-video .ds-lead,
+  .has-video .page-head .lead,
+  .has-video .ds-count {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, .45);
+  }
+}
+
+/* People who ask for less motion get the still photo instead */
+@media (prefers-reduced-motion: reduce) {
+  .scene-video {
+    display: none;
+  }
+
+  .has-video .scene-img {
+    visibility: visible;
   }
 }

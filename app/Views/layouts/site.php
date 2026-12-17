@@ -8,6 +8,11 @@ $metaDesc = $meta_desc ?? 'Ghanshyam Enclave Commercial Community Society — di
 $ogImage = !empty($og_image) ? abs_url($og_image) : abs_url('assets/img/hero.jpg');
 $heroImg = setting('hero_image') ? url(setting('hero_image')) : asset('img/hero.jpg');
 $homeImg = $heroImg;
+// Background video (home-bg) on every public page when the file is present; the photo stays as the fallback.
+// Phones (up to 820px, where the phone layout starts) get their own clip home-bg-mob when it exists.
+$bgName = 'home-bg';
+$bgVideo = is_file(PUBLIC_PATH . '/assets/video/' . $bgName . '.mp4');
+$bgMobile = is_file(PUBLIC_PATH . '/assets/video/' . $bgName . '-mob.mp4');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -43,10 +48,21 @@ $homeImg = $heroImg;
   </style>
 </head>
 
-<body class="site <?= isset($page) ? 'page-' . e($page) : '' ?>">
+<body class="site <?= isset($page) ? 'page-' . e($page) : '' ?><?= $bgVideo ? ' has-video' : '' ?>">
   <a class="skip" href="#main">Skip to content</a>
   <div class="scene" aria-hidden="true">
     <div class="scene-img"></div>
+    <?php if ($bgVideo): ?>
+      <video class="scene-video" autoplay muted loop playsinline preload="auto" poster="<?= e(asset('video/' . $bgName . '.jpg')) ?>" data-bg-video<?= $bgMobile ? ' data-poster-mobile="' . e(asset('video/' . $bgName . '-mob.jpg')) . '"' : '' ?>>
+        <?php if ($bgMobile): ?>
+          <!-- the browser plays the first source whose media matches: wide screens first, then the upright phone file -->
+          <source src="<?= e(asset('video/' . $bgName . '.mp4')) ?>" type="video/mp4" media="(min-width: 821px)">
+          <source src="<?= e(asset('video/' . $bgName . '-mob.mp4')) ?>" type="video/mp4">
+        <?php else: ?>
+          <source src="<?= e(asset('video/' . $bgName . '.mp4')) ?>" type="video/mp4">
+        <?php endif; ?>
+      </video>
+    <?php endif; ?>
   </div>
 
   <header class="site-header container">

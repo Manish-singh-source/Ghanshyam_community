@@ -313,6 +313,19 @@
     });
   }
 
+  /* ---------- home background video ---------- */
+  // Less motion asked for: stop the video (CSS hides it and shows the photo)
+  var bgVideo = $('[data-bg-video]');
+  // Phones: show the upright still while the upright video loads
+  if (bgVideo && bgVideo.getAttribute('data-poster-mobile') && window.matchMedia && window.matchMedia('(max-width: 820px)').matches) {
+    bgVideo.poster = bgVideo.getAttribute('data-poster-mobile');
+  }
+  if (bgVideo && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    bgVideo.removeAttribute('autoplay');
+    bgVideo.preload = 'none';
+    bgVideo.pause();
+  }
+
   /* ---------- popups (<dialog>) ---------- */
   $$('[data-modal-open]').forEach(function (btn) {
     var dlg = document.getElementById(btn.getAttribute('data-modal-open'));

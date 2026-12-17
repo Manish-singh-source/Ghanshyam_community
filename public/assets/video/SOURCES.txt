@@ -1,0 +1,21 @@
+site-bg.mp4 (and site-bg.jpg): earlier six-scene video, NO LONGER USED (all pages now use home-bg.mp4)
+Built 2026-12-16 from six free stock clips, trimmed, joined with cross-fades, silent.
+All clips: Pixabay Content License (https://pixabay.com/service/license-summary/),
+free commercial use, no attribution required. Downloaded 2026-12-16.
+
+1. Rooftop handshake, city skyline (mirrored)   https://pixabay.com/videos/handshake-business-meeting-318026/
+2. People talking at a business event dinner     https://pixabay.com/videos/people-business-event-banquet-34418/
+3. Handshake in a glass-walled office            https://pixabay.com/videos/meeting-business-office-people-211204/
+4. Team working in a coworking office            https://pixabay.com/videos/office-coworker-teamwork-workplace-273921/
+5. Handshake in a corporate lobby / atrium       https://pixabay.com/videos/business-handshake-businesswoman-46282/
+6. Colleagues talking on a rooftop               https://pixabay.com/videos/handshake-business-meeting-318027/
+
+Do not imply that the people shown are members or clients of this community.
+
+----------------------------------------------------------------------
+Background on all public pages: home-bg.mp4 (and its poster home-bg.jpg)
+Supplied by the site owner on 2026-12-16 (made with Google Vids).
+Replaced 2026-12-16 with the owner-supplied 1280x720 version (video.mp4); sound removed, compressed for the web.
+
+Phones (up to 820px wide): home-bg-mob.mp4 (and home-bg-mob.jpg), 1280x720, from the newer clip
+supplied by the owner (video_mob.mp4) on 2026-12-16; sound removed, compressed for the web.
